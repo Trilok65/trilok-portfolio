@@ -1,5 +1,33 @@
 export const blogPosts = [
   {
+    slug: "aws-ec2-s3-static-website-deployment",
+    title: "AWS EC2 & S3 Static Website Deployment",
+    date: "December 8, 2026",
+    readTime: "3 min read",
+    category: "DevOps & Cloud",
+    tags: ["AWS EC2", "Amazon S3", "IAM", "Ubuntu Linux", "SSH", "Nginx", "HTML"],
+    excerpt:
+      "A hands-on AWS session creating an Ubuntu EC2 instance, serving an HTML site with Nginx, and configuring static website hosting with Amazon S3.",
+    content: [
+      {
+        heading: "EC2, Ubuntu, SSH, and Nginx",
+        body: "Today, I worked hands-on with Amazon Web Services (AWS), exploring cloud infrastructure and website deployment using EC2 and S3. I created an Ubuntu EC2 instance, connected to it remotely through SSH using Windows PowerShell, and practiced hosting an HTML website using the Nginx web server.",
+      },
+      {
+        heading: "Static website hosting with Amazon S3",
+        body: "I also deployed a static website using Amazon S3 by creating a bucket, uploading website files, and configuring static website hosting and bucket policies.",
+      },
+      {
+        heading: "Troubleshooting and key takeaway",
+        body: "During the process, I encountered and troubleshot SSH key permission errors, EC2 connection timeouts, invalid S3 bucket policy resources, and 403 Forbidden access errors. This provided practical experience with cloud server creation, remote server access, web server configuration, static website hosting, and AWS permissions management.",
+      },
+      {
+        heading: "Key technologies",
+        body: "AWS EC2, Amazon S3, IAM, Ubuntu Linux, SSH, Nginx, and HTML.",
+      },
+    ],
+  },
+  {
     slug: "nextjs-staging-to-production-dns-cutover",
     title: "From Vercel Staging to Production: Zero-Downtime Custom Domain Cutover",
     date: "October 2026",
