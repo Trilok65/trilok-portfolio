@@ -73,7 +73,7 @@ export default function BlogPostPage() {
           <div>
             <strong>Written by Trilok Neupane</strong>
             <p>
-              Web Developer &amp; Junior DevOps Engineer • Lalitpur, Nepal
+            Website Developer &amp; DevOps &amp; Cloud Enthusiast • Lalitpur, Nepal
             </p>
           </div>
           <Link

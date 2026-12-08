@@ -11,11 +11,12 @@ const skillCategories = [
     badge: "Operations",
     skills: [
       "Linux Admin (Ubuntu/Bash)",
-      "Vercel & Cloud CI/CD",
-      "Docker & Containerization",
-      "Git & GitHub Actions",
-      "DNS & SSL Cutovers",
-      "Vagrant & VirtualBox",
+      "Docker",
+      "AWS labs",
+      "Terraform labs",
+      "Git & GitHub",
+      "CI/CD & Deployment",
+      "DNS & SSL",
     ],
   },
   {
@@ -25,9 +26,9 @@ const skillCategories = [
       "Next.js & React.js",
       "JavaScript (ES6+)",
       "Tailwind CSS",
-      "WordPress & Elementor",
+      "WordPress",
       "HTML5 / CSS3",
-      "Technical SEO & Core Web Vitals",
+      "Responsive Web Design",
     ],
   },
   {
@@ -35,95 +36,14 @@ const skillCategories = [
     badge: "Core Systems",
     skills: [
       "PHP & MySQL",
-      "Relational DB Schema Design",
-      "OSI & TCP/IP Models",
-      "IP Subnetting & SSH",
-      "System Troubleshooting",
-      "Cybersecurity Fundamentals",
+      "Database Integration",
+      "Networking Fundamentals",
+      "SSH & Linux Shell",
+      "Git & GitHub",
+      "Deployment Configuration",
     ],
   },
 ];
-
-const projects = [
-  {
-    title: "Nepal Exporting IT — Official Corporate & Outsourcing Platform",
-    category: "live",
-    status: "Live Production",
-    role: "Lead Web & Deployment Engineer",
-    stack: ["Next.js", "React", "Tailwind CSS", "Custom DNS/SSL", "CI/CD"],
-    description:
-      "Architected, developed, and deployed the commercial website for Nepal Exporting IT (Khumaltar, Lalitpur), serving international and domestic B2B software outsourcing clients.",
-    highlights: [
-      "Full lifecycle ownership: UI/UX build, multi-page routing, custom DNS records, and SSL security",
-      "Engineered tiered service catalogs (Web, Mobile, Odoo ERP, Maintenance) and lead-capture flows",
-    ],
-    live: "https://www.nepalexportingit.com/",
-    domainLabel: "nepalexportingit.com",
-  },
-  {
-    title: "The Mind Podcast — Digital Media & Episode Platform",
-    category: "live",
-    status: "Staging • Launching as themind.com",
-    role: "Full-Stack Frontend & Deployment Engineer",
-    stack: ["Next.js", "React", "Tailwind CSS", "Vercel Staging CI/CD", "DNS Cutover"],
-    description:
-      "Built and deployed a high-speed digital media and podcast streaming platform currently in final client staging on Vercel, prepared for production domain cutover to themind.com.",
-    highlights: [
-      "Automated GitHub-to-Vercel CI/CD pipeline for instant client UAT previews",
-      "Responsive episode showcases, media streaming layouts, and mobile-first navigation",
-    ],
-    live: "https://mindpodcast-yjj5.vercel.app/",
-    domainLabel: "mindpodcast-yjj5.vercel.app (→ themind.com)",
-  },
-  {
-    title: "Teen Missions International — Global Non-Profit Web Portal",
-    category: "live",
-    status: "Live Contribution",
-    role: "WordPress Developer (Contributor)",
-    stack: ["WordPress CMS", "PHP", "Custom CSS/JS", "Responsive Layout"],
-    description:
-      "Contributed to front-end customization, responsive layout refinements, and CMS content structuring on a live international youth mission organization website.",
-    highlights: [
-      "Collaborated on a high-traffic international production WordPress platform",
-      "Delivered responsive cross-device UI improvements and structured page components",
-    ],
-    live: "https://teenmissions.org/",
-    domainLabel: "teenmissions.org",
-  },
-  {
-    title: "Online Bike Rental & Fleet Booking System",
-    category: "backend",
-    status: "Full-Stack System",
-    role: "Backend & Database Developer",
-    stack: ["PHP", "MySQL", "JavaScript", "Relational DB Design"],
-    description:
-      "Full-stack vehicle rental and fleet management platform built with user authentication, automated booking workflows, and inventory management.",
-    highlights: [
-      "Normalized MySQL database schema handling concurrent booking transactions",
-      "End-to-end user profile and rental lifecycle tracking",
-    ],
-    live: null,
-    domainLabel: "PHP + MySQL Architecture",
-  },
-  {
-    title: "Hospital Appointment & Workflow Management System",
-    category: "backend",
-    status: "Full-Stack System",
-    role: "System Designer & Developer",
-    stack: ["PHP", "MySQL", "JavaScript", "System Architecture"],
-    description:
-      "Role-based healthcare management portal streamlining patient registration, doctor scheduling, and internal clinical workflows.",
-    highlights: [
-      "Role-based access controls for administrators, doctors, and patients",
-      "Strict input validation and relational data integrity",
-    ],
-    live: null,
-    domainLabel: "Healthcare Workflow System",
-  },
-];
-
-const filteredProjects = (activeTab, items) =>
-  activeTab === "all" ? items : items.filter((p) => p.category === activeTab);
 
 function CommandTerminal() {
   const [command, setCommand] = useState("");
@@ -140,7 +60,7 @@ function CommandTerminal() {
 
     const destinations = {
       skills: "skills",
-      work: "projects",
+      work: "experience",
       contact: "contact",
     };
 
@@ -228,9 +148,6 @@ function PipelineGraphic() {
 }
 
 export default function Portfolio() {
-  const [activeTab, setActiveTab] = useState("all");
-  const projectsToShow = filteredProjects(activeTab, projects);
-
   return (
     <div className="portfolio-shell">
       <Header />
@@ -242,17 +159,17 @@ export default function Portfolio() {
             Web engineering · DevOps · Lalitpur, Nepal
           </p>
           <h1 className="hero-title">
-            <span className="hero-line-mask"><span className="hero-line">I build</span></span>
-            <span className="hero-line-mask"><span className="hero-line"><span className="hero-accent">digital</span> experiences</span></span>
-            <span className="hero-line-mask"><span className="hero-line">and bring them to <span className="hero-accent">production.</span></span></span>
+            <span className="hero-line-mask"><span className="hero-line">Building Modern</span></span>
+            <span className="hero-line-mask"><span className="hero-line"><span className="hero-accent">Web Experiences.</span></span></span>
+            <span className="hero-line-mask"><span className="hero-line">Engineering Reliable Solutions.</span></span>
           </h1>
           <p className="hero-description">
             <span className="hero-name">Trilok Neupane</span>
-            Web developer and junior DevOps engineer working across Next.js, WordPress, Linux, and cloud deployments.
+            I’m a Website Developer passionate about modern, responsive, and user-friendly digital experiences. I’m expanding my skills in DevOps and Cloud Engineering through hands-on Linux, Docker, AWS, Terraform, and deployment labs.
           </p>
           <div className="hero-actions">
-            <a href="#projects" className="button-primary">
-              Explore my work <ArrowRight size={14} aria-hidden="true" />
+            <a href="#experience" className="button-primary">
+              View experience <ArrowRight size={14} aria-hidden="true" />
             </a>
             <a href="mailto:neupanetrilok44@gmail.com" className="button-secondary">
               Hire Me <ArrowUpRight size={14} aria-hidden="true" />
@@ -266,12 +183,12 @@ export default function Portfolio() {
 
       <section className="stats-strip" aria-label="Portfolio at a glance">
         <div className="stat-cell">
-          <p className="stat-value">03</p>
-          <p className="stat-label">Live production sites</p>
+          <p className="stat-value">02</p>
+          <p className="stat-label">Current website roles</p>
         </div>
         <div className="stat-cell">
-          <p className="stat-value">05</p>
-          <p className="stat-label">Featured builds</p>
+          <p className="stat-value">BCA</p>
+          <p className="stat-label">Tribhuvan University graduate</p>
         </div>
         <div className="stat-cell">
           <p className="stat-value">Web + Ops</p>
@@ -279,79 +196,25 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="projects" className="content-section">
+      <section id="about" className="content-section">
         <div className="section-heading-row">
           <div>
-            <p className="section-index">01 // Work</p>
-            <h2 className="section-title">Projects made for the real world</h2>
+            <p className="section-index">01 // About</p>
+            <h2 className="section-title">About Me</h2>
           </div>
-          <p className="section-aside">Selected production work, client platforms, and full-stack systems.</p>
         </div>
-        <div className="project-filters" aria-label="Filter projects">
-          {[
-            { id: "all", label: "All Projects" },
-            { id: "live", label: "Live Websites" },
-            { id: "backend", label: "PHP / MySQL Systems" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              aria-pressed={activeTab === tab.id}
-              className="filter-button"
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-        <div className="project-list">
-          {projectsToShow.map((project, index) => (
-            <article
-              key={`${project.title}-${index}`}
-              className="project-row"
-            >
-              <div className="project-topline">
-                <div className="project-meta">
-                  <span className="project-index">
-                    {String(index + 1).padStart(2, "0")} / {String(projectsToShow.length).padStart(2, "0")}
-                  </span>
-                  <span>{project.role}</span>
-                  <span className="project-status">
-                    {project.live && <span className="status-dot" aria-hidden="true" />}
-                    {project.status}
-                  </span>
-                </div>
-              </div>
-              <div className="project-title-wrap">
-                <h3 className="project-title">{project.title}</h3>
-                <ArrowUpRight className="project-arrow" size={20} aria-hidden="true" />
-              </div>
-              <p className="project-description">{project.description}</p>
-              <ul className="project-tags" aria-label="Technology stack">
-                {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
-              </ul>
-              <ul className="project-highlights">
-                {project.highlights.map((item, i) => (
-                  <li key={`${project.title}-${i}`}>{item}</li>
-                ))}
-              </ul>
-              <div className="project-footer">
-                <span>{project.domainLabel}</span>
-                {project.live ? (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link"
-                  >
-                    Visit Live Site <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
-                ) : (
-                  <span>Full-Stack Database Build</span>
-                )}
-              </div>
-            </article>
-          ))}
+        <div className="about-grid">
+          <p className="about-lead">
+            I&apos;m Trilok Neupane, a Bachelor of Computer Applications graduate from Tribhuvan University and a Website Developer currently working with Thrive Digital and Nepal Exporting IT.
+          </p>
+          <div className="about-copy">
+            <p>
+              I develop modern websites and responsive interfaces, with an interest in both frontend and backend development. My work combines visual implementation, practical functionality, and dependable deployment.
+            </p>
+            <p>
+              I&apos;m also learning DevOps and Cloud Engineering through hands-on Linux, Docker, AWS, and Terraform labs. I&apos;m interested in building reliable, scalable, and maintainable digital solutions.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -394,43 +257,74 @@ export default function Portfolio() {
         </div>
       </section>
 
+      <section id="cloud" className="content-section">
+        <div className="section-heading-row">
+          <div>
+            <p className="section-index">03 // DevOps &amp; Cloud</p>
+            <h2 className="section-title">Learning reliable systems and deployments</h2>
+          </div>
+          <p className="section-aside">Hands-on learning alongside practical web development work.</p>
+        </div>
+        <div className="cloud-grid">
+          <article className="cloud-card">
+            <span className="cloud-card-index">01</span>
+            <h3>Linux &amp; Infrastructure</h3>
+            <p>Working with Linux administration, Bash, SSH, networking fundamentals, and system troubleshooting through lab environments.</p>
+          </article>
+          <article className="cloud-card">
+            <span className="cloud-card-index">02</span>
+            <h3>Docker &amp; Deployment</h3>
+            <p>Learning containerization, deployment workflows, environment configuration, and source-controlled delivery.</p>
+          </article>
+          <article className="cloud-card">
+            <span className="cloud-card-index">03</span>
+            <h3>AWS &amp; Terraform Labs</h3>
+            <p>Building practical understanding of cloud infrastructure and infrastructure automation through AWS and Terraform labs.</p>
+          </article>
+        </div>
+      </section>
+
       <section id="experience" className="content-section">
         <div className="section-heading-row">
           <div>
-            <p className="section-index">03 // Experience</p>
-            <h2 className="section-title">Work Experience &amp; Training</h2>
+            <p className="section-index">04 // Experience</p>
+            <h2 className="section-title">Work Experience</h2>
           </div>
         </div>
         <div className="experience-grid">
           <article className="experience-card">
             <span className="experience-date">
-              2026 – Present • Current Role
+              Sep 15, 2026 – Present • Current Employment
             </span>
-            <h3 className="experience-title">Web &amp; Deployment Engineer</h3>
-            <p className="experience-org">Nepal Exporting IT • Khumaltar, Lalitpur</p>
+            <h3 className="experience-title">Website Developer</h3>
+            <p className="experience-org">Thrive Digital</p>
             <ul className="experience-list">
-              <li>Built and deployed nepalexportingit.com and The Mind Podcast staging setup.</li>
-              <li>Manage Vercel CI/CD deployments, custom domain DNS cutovers, SSL, and technical SEO.</li>
+              <li>Developing new websites and modern, responsive interfaces.</li>
+              <li>Implementing layouts and website functionality.</li>
+              <li>Improving user experience and website performance.</li>
+              <li>Collaborating on development tasks.</li>
             </ul>
           </article>
 
           <article className="experience-card">
-            <span className="experience-date">Nov 2024 – Feb 2025</span>
-            <h3 className="experience-title">Front-End Developer Intern</h3>
-            <p className="experience-org">BR CODEX Pvt. Ltd. • Talchhikhel, Lalitpur</p>
+            <span className="experience-date">Oct 6, 2026 – Present • Current Employment</span>
+            <h3 className="experience-title">Website Developer</h3>
+            <p className="experience-org">Nepal Exporting IT</p>
             <ul className="experience-list">
-              <li>Built responsive web interfaces across desktop, tablet, and mobile devices.</li>
-              <li>Integrated JavaScript frameworks and optimized page load performance.</li>
+              <li>Developing websites for business and client requirements.</li>
+              <li>Creating responsive and user-friendly interfaces.</li>
+              <li>Working with modern frontend technologies and website features.</li>
+              <li>Supporting deployment and technical configurations where applicable.</li>
             </ul>
           </article>
 
           <article className="experience-card">
-            <span className="experience-date">3-Month Intensive + BCA (2026)</span>
-            <h3 className="experience-title">DevOps Training &amp; BCA Degree</h3>
-            <p className="experience-org">TechAxis &amp; Caribbean College (TU)</p>
+            <span className="experience-date">Education</span>
+            <h3 className="experience-title">Bachelor of Computer Applications</h3>
+            <p className="experience-org">Tribhuvan University</p>
             <ul className="experience-list">
-              <li>Completed Linux, networking, CI/CD, and Git training at TechAxis.</li>
-              <li>Graduated with a Bachelor of Computer Applications (BCA).</li>
+              <li>Graduated with a Bachelor of Computer Applications degree.</li>
+              <li>Continuing practical learning in Linux, Docker, AWS, and Terraform.</li>
             </ul>
           </article>
         </div>

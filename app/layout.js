@@ -1,9 +1,21 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Trilok Neupane | Web Developer & DevOps Engineer",
+  metadataBase: new URL("https://trilokneupane.com.np"),
+  title: "Trilok Neupane | Website Developer",
   description:
-    "Portfolio for Trilok Neupane: frontend engineering, DevOps, and production deployment work.",
+    "Portfolio for Trilok Neupane: modern website development and growing DevOps and Cloud skills.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Trilok Neupane | Website Developer",
+    description:
+      "Portfolio for Trilok Neupane: modern website development and growing DevOps and Cloud skills.",
+    url: "https://trilokneupane.com.np",
+    siteName: "Trilok Neupane",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {

@@ -25,16 +25,8 @@ npm start
 
 ## Before publishing
 
-- [ ] Replace `YOUR_EMAIL@example.com` in `app/page.js`.
-- [ ] Replace the generic GitHub link with your actual GitHub profile URL.
-- [ ] Verify the current job title, start date, and responsibilities at NepalExportingIT.
-- [ ] Verify the BR CODEX internship title, dates, tasks, and technologies.
-- [ ] Verify BCA institution, completion status, year, and GPA against official records.
-- [ ] Verify DevOps training provider, duration, dates, and completed topics.
-- [ ] Confirm the listed academic projects and their technologies/features.
-- [ ] Add actual repository/demo links for projects you have completed.
-- [ ] Keep planned DevOps projects labelled as planned until they are complete.
-- [ ] Add your resume PDF to `public/` and link it from the page.
+- [ ] Review the exact project links and employment details.
+- [ ] Verify any future project or CV changes against official records.
 - [ ] Test all links and the mobile layout.
 
 ## Deploy to Vercel

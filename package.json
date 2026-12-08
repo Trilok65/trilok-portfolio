@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "lucide-react": "latest",
-    "next": "latest",
+    "next": "^16.5.1",
     "react": "latest",
     "react-dom": "latest"
   },
@@ -18,7 +18,7 @@
     "@eslint/eslintrc": "latest",
     "@tailwindcss/postcss": "latest",
     "eslint": "latest",
-    "eslint-config-next": "latest",
+    "eslint-config-next": "^16.5.1",
     "tailwindcss": "latest"
   }
 }

@@ -3,11 +3,10 @@ export default function Footer() {
     <footer id="contact" className="site-footer">
       <div className="footer-main">
         <div>
-          <p className="section-index">04 // Contact</p>
-          <h2 className="footer-title">Let&apos;s Build &amp; Deploy Your Next Platform</h2>
+          <p className="section-index">05 // Contact</p>
+          <h2 className="footer-title">Let&apos;s Build Your Next Platform</h2>
           <p className="footer-copy">
-            Available for Junior DevOps, Full-Stack Web (Next.js / WordPress), and IT
-            Infrastructure roles in Kathmandu Valley or Remote.
+            Open to website development opportunities and collaborations involving modern web technologies, WordPress, and practical cloud deployment.
           </p>
         </div>
         <div className="footer-links">

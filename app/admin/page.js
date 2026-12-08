@@ -149,7 +149,7 @@ export default function AdminPage() {
       <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-12 text-slate-100">
         <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
           <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-            // Admin access
+            {"//"} Admin access
           </p>
           <h1 className="mb-6 text-3xl font-bold">Portfolio Admin</h1>
 
@@ -185,7 +185,7 @@ export default function AdminPage() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">// Dashboard</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">{"//"} Dashboard</p>
             <h1 className="mt-2 text-3xl font-bold">Admin Content Manager</h1>
           </div>
           <div className="flex gap-3">
@@ -289,7 +289,7 @@ export default function AdminPage() {
 
             <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-slate-950 p-8 text-center transition hover:border-emerald-500/60">
               <span className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
-                // Upload PDF
+                {"//"} Upload PDF
               </span>
               <span className="text-sm text-slate-300">Click to select your CV file</span>
               <input type="file" accept=".pdf" onChange={handleCvUpload} className="hidden" />

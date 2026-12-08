@@ -48,8 +48,9 @@ export default function Header({ variant = "home" }) {
           <span className="brand-name">Trilok Neupane</span>
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
-          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
           <a href="#skills">Expertise</a>
+          <a href="#cloud">Cloud</a>
           <Link href="/blog">Articles</Link>
           <a href="#experience">Experience</a>
         </nav>
@@ -69,8 +70,9 @@ export default function Header({ variant = "home" }) {
       </div>
       {menuOpen && (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-          <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#about" onClick={closeMenu}>About</a>
           <a href="#skills" onClick={closeMenu}>Expertise</a>
+          <a href="#cloud" onClick={closeMenu}>Cloud</a>
           <Link href="/blog" onClick={closeMenu}>Articles</Link>
           <a href="#experience" onClick={closeMenu}>Experience</a>
           <Link href="/cv" onClick={closeMenu}>View CV</Link>

@@ -41,7 +41,7 @@ export default function BlogIndexPage() {
         </div>
 
         <div className="publishing-note">
-          <p className="section-index">// Daily blog publishing</p>
+          <p className="section-index">{"//"} Daily blog publishing</p>
           <p>
             To publish a new daily post, add a new object to <code>app/data/blogs.js</code> with:
             {" "}<code>slug, title, date, readTime, category, tags, excerpt, content</code>.

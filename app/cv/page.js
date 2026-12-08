@@ -60,7 +60,7 @@ export default function CVPage() {
             Trilok Neupane
           </h1>
           <p className="mt-0.5 text-base font-bold text-emerald-700">
-            Junior DevOps Engineer | Web Developer &amp; IT Infrastructure
+            Website Developer | Web Engineer | DevOps &amp; Cloud Enthusiast
           </p>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
             <span>Lalitpur, Nepal</span>
@@ -78,8 +78,7 @@ export default function CVPage() {
             Professional Summary
           </h2>
           <p className="text-xs leading-relaxed text-slate-700">
-            Solutions-focused BCA graduate (2026) and <strong>Web &amp; Junior DevOps Engineer</strong>{" "}
-            with hands-on production experience building, deploying, and maintaining commercial websites and cloud-hosted applications. Skilled across modern JavaScript frameworks (<strong>React.js, Next.js</strong>), <strong>WordPress CMS</strong>, relational databases (<strong>MySQL</strong>), and <strong>DevOps/Linux infrastructure</strong> (CI/CD pipelines, Docker, Vercel, DNS/SSL management). Proven track record delivering live web platforms at <strong>Nepal Exporting IT</strong> and <strong>BR CODEX Pvt. Ltd.</strong>
+            Bachelor of Computer Applications graduate from Tribhuvan University and <strong>Website Developer</strong> currently working at <strong>Thrive Digital</strong> and <strong>Nepal Exporting IT</strong>. Experienced in building modern, responsive websites and interested in frontend and backend development. Continuing practical learning in Linux, Docker, AWS, Terraform, infrastructure management, and deployment automation.
           </p>
         </section>
 
@@ -89,7 +88,7 @@ export default function CVPage() {
           </h2>
           <div className="space-y-1.5 text-xs text-slate-700">
             <p>
-              <strong className="text-slate-900">DevOps, Cloud &amp; Infrastructure:</strong> Linux Administration (Ubuntu/Bash), Docker &amp; Containerization, CI/CD Workflows (GitHub Actions, Vercel), Virtualization (Vagrant/VirtualBox), DNS Routing, SSL/TLS, Web Server Deployment
+              <strong className="text-slate-900">DevOps, Cloud &amp; Infrastructure:</strong> Linux (Ubuntu/Bash), Docker, AWS labs, Terraform labs, Git &amp; GitHub, CI/CD concepts, DNS, SSL
             </p>
             <p>
               <strong className="text-slate-900">Frontend &amp; CMS Stack:</strong> JavaScript (ES6+), React.js, Next.js, Tailwind CSS, HTML5, CSS3, WordPress CMS (Custom Themes, Elementor, Optimization), Responsive UI
@@ -108,60 +107,31 @@ export default function CVPage() {
           <div className="mb-3">
             <div className="flex flex-wrap items-baseline justify-between">
               <h3 className="text-xs font-bold text-slate-900">
-                Web Developer &amp; Deployment Engineer — <span className="text-emerald-700">Nepal Exporting IT</span>
+                Website Developer — <span className="text-emerald-700">Thrive Digital</span>
               </h3>
-              <span className="text-[11px] text-slate-500">Khumaltar, Lalitpur | 2026 – Present</span>
+              <span className="text-[11px] text-slate-500">Sep 15, 2026 – Present</span>
             </div>
             <ul className="mt-1 list-inside list-disc space-y-1 text-xs text-slate-700">
-              <li>Architected, developed, and deployed the official company production platform (<strong>nepalexportingit.com</strong>).</li>
-              <li>Build and maintain client web properties across Next.js, React, Tailwind CSS, and WordPress CMS.</li>
-              <li>Manage Vercel CI/CD staging and production pipelines, custom domain DNS cutovers, SSL certificates, and technical SEO.</li>
+              <li>Developing new websites and modern, responsive interfaces.</li>
+              <li>Implementing layouts and website functionality.</li>
+              <li>Working on website development projects and collaborating on development tasks.</li>
+              <li>Improving user experience and website performance.</li>
             </ul>
           </div>
 
           <div>
             <div className="flex flex-wrap items-baseline justify-between">
               <h3 className="text-xs font-bold text-slate-900">
-                Front-End Developer Intern — <span className="text-emerald-700">BR CODEX Pvt. Ltd.</span>
+                Website Developer — <span className="text-emerald-700">Nepal Exporting IT</span>
               </h3>
-              <span className="text-[11px] text-slate-500">Talchhikhel, Lalitpur | Nov 2024 – Feb 2025</span>
+              <span className="text-[11px] text-slate-500">Oct 6, 2026 – Present</span>
             </div>
             <ul className="mt-1 list-inside list-disc space-y-1 text-xs text-slate-700">
-              <li>Engineered responsive web interfaces across desktop, tablet, and mobile devices from planning to delivery.</li>
-              <li>Integrated modern JavaScript frameworks, optimized page-load performance, and collaborated via Git/GitHub.</li>
+              <li>Developing websites for business and client requirements.</li>
+              <li>Creating responsive and user-friendly interfaces.</li>
+              <li>Working with modern frontend technologies and implementing website features.</li>
+              <li>Supporting website deployment and technical configurations where applicable.</li>
             </ul>
-          </div>
-        </section>
-
-        <section className="mb-5">
-          <h2 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">
-            Featured Live Production &amp; Full-Stack Projects
-          </h2>
-          <div className="space-y-2.5 text-xs text-slate-700">
-            <div>
-              <p className="font-bold text-slate-900">
-                1. Nepal Exporting IT — Corporate &amp; Outsourcing Platform (https://www.nepalexportingit.com)
-              </p>
-              <p>Built and deployed the complete multi-page commercial web platform with tiered IT service catalogs, lead-capture forms, custom DNS, and automated cloud deployment.</p>
-            </div>
-            <div>
-              <p className="font-bold text-slate-900">
-                2. The Mind Podcast — Digital Media Platform (https://mindpodcast-yjj5.vercel.app → Launching as themind.com)
-              </p>
-              <p>Developed a Next.js/Tailwind digital media platform in final Vercel staging with automated Git CI/CD pipelines, responsive episode catalogs, and production DNS readiness.</p>
-            </div>
-            <div>
-              <p className="font-bold text-slate-900">
-                3. Teen Missions International — Non-Profit Portal Contributor (https://teenmissions.org)
-              </p>
-              <p>Contributed to WordPress front-end customization, responsive layout refinements, and CMS content structuring on a live international organization website.</p>
-            </div>
-            <div>
-              <p className="font-bold text-slate-900">
-                4. Online Bike Rental &amp; Hospital Workflow Systems (PHP, MySQL, JavaScript)
-              </p>
-              <p>Designed normalized MySQL relational schemas and role-based PHP backends for automated vehicle fleet booking and hospital appointment management.</p>
-            </div>
           </div>
         </section>
 
@@ -171,17 +141,15 @@ export default function CVPage() {
               Education
             </h2>
             <p className="text-xs font-bold text-slate-900">Bachelor of Computer Applications (BCA)</p>
-            <p className="mb-1.5 text-[11px] text-slate-600">Caribbean College (Tribhuvan University) | Graduated 2026</p>
-            <p className="text-xs font-bold text-slate-900">Higher Secondary Education (+2), Management</p>
-            <p className="text-[11px] text-slate-600">Caribbean College, Nepal | Graduated 2020</p>
+            <p className="mb-1.5 text-[11px] text-slate-600">Tribhuvan University | Graduate</p>
           </section>
 
           <section>
             <h2 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">
-              Certifications &amp; Languages
+              Learning &amp; Languages
             </h2>
-            <p className="text-xs font-bold text-slate-900">3-Month IT Training — DevOps Engineering</p>
-            <p className="mb-1.5 text-[11px] text-slate-600">TechAxis, Nepal (Linux, Networking, CI/CD, Git)</p>
+            <p className="text-xs font-bold text-slate-900">DevOps &amp; Cloud Practice</p>
+            <p className="mb-1.5 text-[11px] text-slate-600">Hands-on labs with Linux, Docker, AWS, and Terraform</p>
             <p className="text-xs font-bold text-slate-900">Languages</p>
             <p className="text-[11px] text-slate-600">Nepali (Native) • English (Professional) • Hindi (Conversational)</p>
           </section>
