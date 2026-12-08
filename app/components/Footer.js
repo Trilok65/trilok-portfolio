@@ -3,7 +3,7 @@ export default function Footer() {
     <footer id="contact" className="site-footer">
       <div className="footer-main">
         <div>
-          <p className="section-index">05 // Contact</p>
+          <p className="section-index">06 // Contact</p>
           <h2 className="footer-title">Let&apos;s Build Your Next Platform</h2>
           <p className="footer-copy">
             Open to website development opportunities and collaborations involving modern web technologies, WordPress, and practical cloud deployment.

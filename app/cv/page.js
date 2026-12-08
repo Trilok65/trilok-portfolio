@@ -135,6 +135,30 @@ export default function CVPage() {
           </div>
         </section>
 
+        <section className="mb-5">
+          <h2 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">
+            Selected Website Work
+          </h2>
+          <div className="space-y-1.5 text-xs text-slate-700">
+            <p>
+              <strong className="text-slate-900">SILOG Supply Chain Solutions</strong> — Website development work.{" "}
+              <a href="https://www.silogscs.com/" className="text-emerald-700">silogscs.com</a>
+            </p>
+            <p>
+              <strong className="text-slate-900">TOVESA</strong> — Website development work.{" "}
+              <a href="https://tovesa.com.mx/" className="text-emerald-700">tovesa.com.mx</a>
+            </p>
+            <p>
+              <strong className="text-slate-900">Nepal Exporting IT</strong> — Corporate website development.{" "}
+              <a href="https://www.nepalexportingit.com/" className="text-emerald-700">nepalexportingit.com</a>
+            </p>
+            <p>
+              <strong className="text-slate-900">Teen Missions International</strong> — WordPress website contribution.{" "}
+              <a href="https://teenmissions.org/" className="text-emerald-700">teenmissions.org</a>
+            </p>
+          </div>
+        </section>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <section>
             <h2 className="mb-2 border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900">

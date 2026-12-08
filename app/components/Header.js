@@ -49,6 +49,7 @@ export default function Header({ variant = "home" }) {
         </Link>
         <nav className="site-nav" aria-label="Main navigation">
           <a href="#about">About</a>
+          <a href="#work">Website Work</a>
           <a href="#skills">Expertise</a>
           <a href="#cloud">Cloud</a>
           <Link href="/blog">Articles</Link>
@@ -71,6 +72,7 @@ export default function Header({ variant = "home" }) {
       {menuOpen && (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
           <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#work" onClick={closeMenu}>Website Work</a>
           <a href="#skills" onClick={closeMenu}>Expertise</a>
           <a href="#cloud" onClick={closeMenu}>Cloud</a>
           <Link href="/blog" onClick={closeMenu}>Articles</Link>

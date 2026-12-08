@@ -45,6 +45,45 @@ const skillCategories = [
   },
 ];
 
+const websiteWork = [
+  {
+    name: "SILOG Supply Chain Solutions",
+    category: "Logistics website",
+    contribution: "Website development work",
+    url: "https://www.silogscs.com/",
+    description:
+      "A supply-chain and logistics website presenting land, air, and sea freight services.",
+    technologies: [],
+  },
+  {
+    name: "TOVESA",
+    category: "International logistics website",
+    contribution: "Website development work",
+    url: "https://tovesa.com.mx/",
+    description:
+      "A corporate logistics website presenting international trade and air, land, and maritime services.",
+    technologies: [],
+  },
+  {
+    name: "Nepal Exporting IT",
+    category: "Corporate website",
+    contribution: "Website development",
+    url: "https://www.nepalexportingit.com/",
+    description:
+      "A corporate website for an IT outsourcing company, built with a responsive interface and deployment workflow.",
+    technologies: ["Next.js", "React.js", "Tailwind CSS", "Vercel", "DNS", "SSL"],
+  },
+  {
+    name: "Teen Missions International",
+    category: "WordPress website",
+    contribution: "Website contribution",
+    url: "https://teenmissions.org/",
+    description:
+      "A contribution to an existing WordPress website; presented as collaborative website work, not independent ownership.",
+    technologies: ["WordPress", "PHP", "CSS", "JavaScript"],
+  },
+];
+
 function CommandTerminal() {
   const [command, setCommand] = useState("");
   const [output, setOutput] = useState("Type a command or choose one above.");
@@ -60,7 +99,7 @@ function CommandTerminal() {
 
     const destinations = {
       skills: "skills",
-      work: "experience",
+      work: "work",
       contact: "contact",
     };
 
@@ -168,8 +207,8 @@ export default function Portfolio() {
             I’m a Website Developer passionate about modern, responsive, and user-friendly digital experiences. I’m expanding my skills in DevOps and Cloud Engineering through hands-on Linux, Docker, AWS, Terraform, and deployment labs.
           </p>
           <div className="hero-actions">
-            <a href="#experience" className="button-primary">
-              View experience <ArrowRight size={14} aria-hidden="true" />
+            <a href="#work" className="button-primary">
+              Selected website work <ArrowRight size={14} aria-hidden="true" />
             </a>
             <a href="mailto:neupanetrilok44@gmail.com" className="button-secondary">
               Hire Me <ArrowUpRight size={14} aria-hidden="true" />
@@ -218,10 +257,50 @@ export default function Portfolio() {
         </div>
       </section>
 
+      <section id="work" className="content-section">
+        <div className="section-heading-row">
+          <div>
+            <p className="section-index">02 // Website Work</p>
+            <h2 className="section-title">Selected Website Work</h2>
+          </div>
+          <p className="section-aside">
+            A selection of business websites I&apos;ve worked on, including a clearly identified WordPress contribution.
+          </p>
+        </div>
+        <div className="website-work-grid">
+          {websiteWork.map((item, index) => (
+            <article className="website-work-card" key={item.name}>
+              <div className="website-work-topline">
+                <span className="cloud-card-index">{String(index + 1).padStart(2, "0")}</span>
+                <span className="website-work-category">{item.category}</span>
+              </div>
+              <h3>{item.name}</h3>
+              <p className="website-work-contribution">{item.contribution}</p>
+              <p className="website-work-description">{item.description}</p>
+              {item.technologies.length > 0 && (
+                <ul className="website-work-tags" aria-label={`${item.name} technologies`}>
+                  {item.technologies.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+              )}
+              <a
+                className="website-work-link"
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit website <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section id="skills" className="content-section">
         <div className="section-heading-row">
           <div>
-            <p className="section-index">02 // Capabilities</p>
+            <p className="section-index">03 // Capabilities</p>
             <h2 className="section-title">DevOps, Web Engineering &amp; CMS</h2>
           </div>
           <p className="section-aside">A practical toolkit spanning interfaces, infrastructure, and delivery.</p>
@@ -260,7 +339,7 @@ export default function Portfolio() {
       <section id="cloud" className="content-section">
         <div className="section-heading-row">
           <div>
-            <p className="section-index">03 // DevOps &amp; Cloud</p>
+            <p className="section-index">04 // DevOps &amp; Cloud</p>
             <h2 className="section-title">Learning reliable systems and deployments</h2>
           </div>
           <p className="section-aside">Hands-on learning alongside practical web development work.</p>
@@ -287,7 +366,7 @@ export default function Portfolio() {
       <section id="experience" className="content-section">
         <div className="section-heading-row">
           <div>
-            <p className="section-index">04 // Experience</p>
+            <p className="section-index">05 // Experience</p>
             <h2 className="section-title">Work Experience</h2>
           </div>
         </div>
