@@ -71,11 +71,13 @@ export default function CVPage() {
           Loading CV…
         </p>
       ) : cvFile.dataUrl ? (
-        <iframe
-          src={cvFile.dataUrl}
-          title={`Uploaded CV: ${cvFile.fileName}`}
-          className="mx-auto block h-[75vh] min-h-[640px] w-full max-w-5xl rounded-lg border border-slate-300 bg-white shadow-xl"
-        />
+        <div className="mx-auto max-w-4xl rounded-lg bg-white p-2 shadow-xl print:p-0 print:shadow-none sm:p-4">
+          <iframe
+            src={cvFile.dataUrl}
+            title={`Uploaded CV: ${cvFile.fileName}`}
+            className="block h-[75vh] min-h-[640px] w-full rounded border-0 bg-white"
+          />
+        </div>
       ) : (
       <div className="mx-auto max-w-4xl rounded-lg bg-white p-8 shadow-xl print:p-6 print:shadow-none sm:p-12">
         <header className="mb-5 border-b-2 border-slate-900 pb-4">
