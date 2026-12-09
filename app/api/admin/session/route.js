@@ -1,31 +1,11 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-
-const cookieName = "admin_session";
-const sessionDurationSeconds = 8 * 60 * 60;
-
-function getSigningKey() {
-  const password = process.env.ADMIN_PASSWORD;
-  return password ? createHash("sha256").update(password).digest() : null;
-}
-
-function signatureFor(expiration, key) {
-  return createHmac("sha256", key).update(String(expiration)).digest("hex");
-}
-
-function hasValidSession(request) {
-  const key = getSigningKey();
-  const value = request.cookies.get(cookieName)?.value || "";
-  const [expirationText, signature] = value.split(".");
-  const expiration = Number(expirationText);
-
-  if (!key || !Number.isSafeInteger(expiration) || expiration <= Date.now() || !/^[a-f0-9]{64}$/.test(signature || "")) {
-    return false;
-  }
-
-  const expected = Buffer.from(signatureFor(expiration, key), "hex");
-  return timingSafeEqual(Buffer.from(signature, "hex"), expected);
-}
+import {
+  adminSessionCookieName,
+  adminSessionDurationSeconds,
+  createAdminSessionValue,
+  hasValidAdminSession,
+} from "../../../lib/admin-session";
 
 function isSameOrigin(request) {
   const origin = request.headers.get("origin");
@@ -44,9 +24,13 @@ function isSameOrigin(request) {
 }
 
 export async function GET(request) {
+  const authenticated = hasValidAdminSession(
+    request.cookies.get(adminSessionCookieName)?.value,
+  );
+
   return NextResponse.json(
-    { authenticated: hasValidSession(request) },
-    { status: hasValidSession(request) ? 200 : 401, headers: { "Cache-Control": "no-store" } },
+    { authenticated },
+    { status: authenticated ? 200 : 401, headers: { "Cache-Control": "no-store" } },
   );
 }
 
@@ -79,15 +63,14 @@ export async function POST(request) {
     return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
   }
 
-  const expiration = Date.now() + sessionDurationSeconds * 1000;
-  const key = getSigningKey();
+  const expiration = Date.now() + adminSessionDurationSeconds * 1000;
   const response = NextResponse.json({ authenticated: true }, { headers: { "Cache-Control": "no-store" } });
-  response.cookies.set(cookieName, `${expiration}.${signatureFor(expiration, key)}`, {
+  response.cookies.set(adminSessionCookieName, createAdminSessionValue(expiration), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
     path: "/",
-    maxAge: sessionDurationSeconds,
+    maxAge: adminSessionDurationSeconds,
   });
 
   return response;
@@ -99,7 +82,7 @@ export async function DELETE(request) {
   }
 
   const response = NextResponse.json({ authenticated: false }, { headers: { "Cache-Control": "no-store" } });
-  response.cookies.set(cookieName, "", {
+  response.cookies.set(adminSessionCookieName, "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
