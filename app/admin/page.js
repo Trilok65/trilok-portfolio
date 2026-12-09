@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
   addBlogPost,
@@ -11,14 +12,47 @@ import {
   setCvFile,
 } from "../lib/portfolio-store";
 
+const createBlogSection = () => ({
+  heading: "",
+  body: "",
+  code: "",
+  image: null,
+});
+
 const defaultBlogForm = {
   title: "",
   category: "DevOps & Cloud",
   excerpt: "",
   tags: "",
-  contentHeading: "Daily learning update",
-  contentBody: "",
+  content: [createBlogSection()],
 };
+
+const maxImageSize = 2 * 1024 * 1024;
+const allowedImageTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+function readImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onerror = () => reject(new Error("Unable to read the selected image."));
+    reader.onload = () => {
+      const src = String(reader.result || "");
+      const image = new window.Image();
+
+      image.onerror = () => reject(new Error("The selected file is not a valid image."));
+      image.onload = () => resolve({
+        src,
+        width: image.naturalWidth,
+        height: image.naturalHeight,
+        alt: file.name.replace(/\.[^.]+$/, ""),
+        caption: "",
+      });
+      image.src = src;
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function AdminPage() {
   const [isUnlocked, setIsUnlocked] = useState(false);
@@ -76,8 +110,13 @@ export default function AdminPage() {
   const handleBlogSubmit = (event) => {
     event.preventDefault();
 
-    if (!form.title.trim() || !form.contentBody.trim()) {
-      setNotice("Title and article content are required.");
+    if (!form.title.trim() || !form.content.some((section) => section.body.trim())) {
+      setNotice("Title and content for at least one section are required.");
+      return;
+    }
+
+    if (form.content.some((section) => section.image && !section.image.alt.trim())) {
+      setNotice("Add descriptive alt text for each uploaded image.");
       return;
     }
 
@@ -95,18 +134,62 @@ export default function AdminPage() {
         .split(",")
         .map((tag) => tag.trim())
         .filter(Boolean),
-      excerpt: form.excerpt.trim() || form.contentBody.slice(0, 120) + "...",
-      content: [
-        {
-          heading: form.contentHeading.trim() || "Daily update",
-          body: form.contentBody.trim(),
-        },
-      ],
+      excerpt:
+        form.excerpt.trim() ||
+        form.content.find((section) => section.body.trim()).body.slice(0, 120) + "...",
+      content: form.content
+        .filter((section) => section.body.trim() || section.code.trim() || section.image)
+        .map((section) => ({
+          heading: section.heading.trim() || "Daily update",
+          body: section.body.trim(),
+          ...(section.code.trim() ? { code: section.code.trim() } : {}),
+          ...(section.image ? { image: section.image } : {}),
+        })),
     };
 
-    addBlogPost(nextPost);
-    setForm(defaultBlogForm);
-    setNotice(`Blog post "${nextPost.title}" was added successfully.`);
+    try {
+      addBlogPost(nextPost);
+      setForm(defaultBlogForm);
+      setNotice(`Blog post "${nextPost.title}" was added successfully.`);
+    } catch {
+      setNotice("Unable to save the post. Browser storage may be full; try using smaller images.");
+    }
+  };
+
+  const updateBlogSection = (index, updates) => {
+    setForm((current) => ({
+      ...current,
+      content: current.content.map((section, sectionIndex) =>
+        sectionIndex === index ? { ...section, ...updates } : section
+      ),
+    }));
+  };
+
+  const handleSectionImageUpload = async (event, index) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+
+    if (!file) {
+      return;
+    }
+
+    if (!allowedImageTypes.includes(file.type)) {
+      setNotice("Choose a JPG, PNG, WebP, or GIF image.");
+      return;
+    }
+
+    if (file.size > maxImageSize) {
+      setNotice("Each image must be 2 MB or smaller to fit browser storage.");
+      return;
+    }
+
+    try {
+      const image = await readImageFile(file);
+      updateBlogSection(index, { image });
+      setNotice(`${file.name} added to section ${index + 1}.`);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Unable to load the selected image.");
+    }
   };
 
   const handleBlogDelete = (post) => {
@@ -207,7 +290,7 @@ export default function AdminPage() {
 
         <div className="grid gap-8 lg:grid-cols-2">
           <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
-            <h2 className="mb-5 text-xl font-bold">Upload a new blog post</h2>
+            <h2 className="mb-5 text-xl font-bold">Create a blog post</h2>
 
             <form onSubmit={handleBlogSubmit} className="space-y-4">
               <div>
@@ -254,25 +337,120 @@ export default function AdminPage() {
                 />
               </div>
 
-              <div>
-                <label className="mb-2 block text-sm text-slate-300">Section heading</label>
-                <input
-                  value={form.contentHeading}
-                  onChange={(event) => setForm((current) => ({ ...current, contentHeading: event.target.value }))}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-emerald-500"
-                  placeholder="What did you learn?"
-                />
-              </div>
+              <div className="space-y-4">
+                {form.content.map((section, index) => (
+                  <fieldset key={index} className="space-y-4 rounded-xl border border-slate-700 bg-slate-950/70 p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <legend className="px-1 text-sm font-semibold text-emerald-300">
+                        Article section {index + 1}
+                      </legend>
+                      {form.content.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => setForm((current) => ({
+                            ...current,
+                            content: current.content.filter((_, sectionIndex) => sectionIndex !== index),
+                          }))}
+                          className="rounded-lg border border-rose-900 px-3 py-1.5 text-xs text-rose-300 hover:border-rose-500"
+                        >
+                          Remove section
+                        </button>
+                      )}
+                    </div>
 
-              <div>
-                <label className="mb-2 block text-sm text-slate-300">Article content</label>
-                <textarea
-                  value={form.contentBody}
-                  onChange={(event) => setForm((current) => ({ ...current, contentBody: event.target.value }))}
-                  rows={6}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-emerald-500"
-                  placeholder="Write your daily technical note here..."
-                />
+                    <div>
+                      <label className="mb-2 block text-sm text-slate-300">Section heading</label>
+                      <input
+                        value={section.heading}
+                        onChange={(event) => updateBlogSection(index, { heading: event.target.value })}
+                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-emerald-500"
+                        placeholder={`${index + 1}. What did you learn?`}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-sm text-slate-300">Section content</label>
+                      <textarea
+                        value={section.body}
+                        onChange={(event) => updateBlogSection(index, { body: event.target.value })}
+                        rows={4}
+                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-emerald-500"
+                        placeholder="Describe this step or topic..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-sm text-slate-300">Code snippet (optional)</label>
+                      <textarea
+                        value={section.code}
+                        onChange={(event) => updateBlogSection(index, { code: event.target.value })}
+                        rows={4}
+                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 font-mono text-sm text-slate-100 outline-none focus:border-emerald-500"
+                        placeholder="Add commands or code for this section..."
+                      />
+                    </div>
+
+                    <div className="space-y-3 rounded-xl border border-dashed border-slate-700 p-4">
+                      <label className="block text-sm text-slate-300">
+                        Section image <span className="text-slate-500">(optional, max 2 MB)</span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/gif"
+                          onChange={(event) => handleSectionImageUpload(event, index)}
+                          className="mt-2 block w-full text-sm text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-2 file:text-slate-200"
+                        />
+                      </label>
+
+                      {section.image && (
+                        <>
+                          <Image
+                            src={section.image.src}
+                            alt={section.image.alt}
+                            width={section.image.width}
+                            height={section.image.height}
+                            unoptimized
+                            className="max-h-56 w-auto max-w-full rounded-lg border border-slate-700 object-contain"
+                          />
+                          <input
+                            value={section.image.alt}
+                            onChange={(event) => updateBlogSection(index, {
+                              image: { ...section.image, alt: event.target.value },
+                            })}
+                            aria-label={`Image alt text for section ${index + 1}`}
+                            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-emerald-500"
+                            placeholder="Describe the image for accessibility"
+                          />
+                          <input
+                            value={section.image.caption}
+                            onChange={(event) => updateBlogSection(index, {
+                              image: { ...section.image, caption: event.target.value },
+                            })}
+                            aria-label={`Image caption for section ${index + 1}`}
+                            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none focus:border-emerald-500"
+                            placeholder="Image caption (optional)"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => updateBlogSection(index, { image: null })}
+                            className="rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:border-rose-500 hover:text-rose-300"
+                          >
+                            Remove image
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </fieldset>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setForm((current) => ({
+                    ...current,
+                    content: [...current.content, createBlogSection()],
+                  }))}
+                  className="w-full rounded-xl border border-dashed border-emerald-500/50 px-4 py-3 text-sm font-semibold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500/10"
+                >
+                  + Add article section
+                </button>
               </div>
 
               <button

@@ -60,7 +60,7 @@ export default function BlogPostPage() {
           {post.content.map((section, index) => (
             <section key={`${section.heading}-${index}`}>
               <h2>{section.heading}</h2>
-              <p>{section.body}</p>
+              {section.body && <p>{section.body}</p>}
               {section.code && (
                 <pre>
                   {section.code}
@@ -76,7 +76,7 @@ export default function BlogPostPage() {
                     sizes="(max-width: 1000px) 100vw, 1000px"
                     loading="lazy"
                   />
-                  <figcaption>{section.image.caption}</figcaption>
+                  {section.image.caption && <figcaption>{section.image.caption}</figcaption>}
                 </figure>
               )}
             </section>
