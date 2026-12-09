@@ -6,6 +6,7 @@ import { getPortfolioContent } from "../lib/portfolio-store";
 
 export default function CVPage() {
   const [cvFile, setCvFile] = useState({ fileName: "", dataUrl: "" });
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const sync = () => {
@@ -14,6 +15,7 @@ export default function CVPage() {
         fileName: content.cvFileName || "",
         dataUrl: content.cvDataUrl || "",
       });
+      setIsLoaded(true);
     };
 
     sync();
@@ -29,31 +31,52 @@ export default function CVPage() {
           ← Back to Portfolio
         </Link>
         <div className="flex items-center gap-3">
-          {cvFile.dataUrl ? (
-            <a
-              href={cvFile.dataUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
+          {isLoaded && cvFile.dataUrl ? (
+            <>
+              <a
+                href={cvFile.dataUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
+              >
+                Open uploaded PDF
+              </a>
+              <a
+                href={cvFile.dataUrl}
+                download={cvFile.fileName}
+                className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+              >
+                Download PDF
+              </a>
+            </>
+          ) : isLoaded ? (
+            <button
+              onClick={() => window.print()}
+              className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
             >
-              Open uploaded CV
-            </a>
+              Save / Print as PDF (Ctrl+P)
+            </button>
           ) : null}
-          <button
-            onClick={() => window.print()}
-            className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
-          >
-            Save / Print as PDF (Ctrl+P)
-          </button>
         </div>
       </div>
 
-      {cvFile.dataUrl ? (
+      {isLoaded && cvFile.dataUrl ? (
         <div className="mx-auto mb-6 max-w-4xl rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200 print:hidden">
           Uploaded CV active: <span className="font-semibold text-emerald-100">{cvFile.fileName}</span>
         </div>
       ) : null}
 
+      {!isLoaded ? (
+        <p role="status" className="mx-auto max-w-4xl rounded-lg bg-white p-8 text-sm text-slate-600 shadow-xl">
+          Loading CV…
+        </p>
+      ) : cvFile.dataUrl ? (
+        <iframe
+          src={cvFile.dataUrl}
+          title={`Uploaded CV: ${cvFile.fileName}`}
+          className="mx-auto block h-[75vh] min-h-[640px] w-full max-w-5xl rounded-lg border border-slate-300 bg-white shadow-xl"
+        />
+      ) : (
       <div className="mx-auto max-w-4xl rounded-lg bg-white p-8 shadow-xl print:p-6 print:shadow-none sm:p-12">
         <header className="mb-5 border-b-2 border-slate-900 pb-4">
           <h1 className="text-3xl font-extrabold uppercase tracking-tight text-slate-900">
@@ -179,6 +202,7 @@ export default function CVPage() {
           </section>
         </div>
       </div>
+      )}
     </div>
   );
 }
