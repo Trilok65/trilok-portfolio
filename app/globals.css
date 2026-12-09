@@ -1378,6 +1378,25 @@ button {
   line-height: 1.8;
 }
 
+.article-image {
+  margin: 18px 0 0;
+}
+
+.article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.article-image figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
 .article-byline {
   display: flex;
   align-items: center;

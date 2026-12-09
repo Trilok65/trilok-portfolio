@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Header from "../../components/Header";
@@ -64,6 +65,19 @@ export default function BlogPostPage() {
                 <pre>
                   {section.code}
                 </pre>
+              )}
+              {section.image && (
+                <figure className="article-image">
+                  <Image
+                    src={section.image.src}
+                    alt={section.image.alt}
+                    width={section.image.width}
+                    height={section.image.height}
+                    sizes="(max-width: 1000px) 100vw, 1000px"
+                    loading="lazy"
+                  />
+                  <figcaption>{section.image.caption}</figcaption>
+                </figure>
               )}
             </section>
           ))}

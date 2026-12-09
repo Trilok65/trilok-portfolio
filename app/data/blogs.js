@@ -3,27 +3,76 @@ export const blogPosts = [
     slug: "aws-ec2-s3-static-website-deployment",
     title: "AWS EC2 & S3 Static Website Deployment",
     date: "December 8, 2026",
-    readTime: "3 min read",
+    readTime: "6 min read",
     category: "DevOps & Cloud",
     tags: ["AWS EC2", "Amazon S3", "IAM", "Ubuntu Linux", "SSH", "Nginx", "HTML"],
     excerpt:
-      "A hands-on AWS session creating an Ubuntu EC2 instance, serving an HTML site with Nginx, and configuring static website hosting with Amazon S3.",
+      "A hands-on walkthrough of launching an Ubuntu EC2 instance, serving a page with Nginx, and configuring an S3 static website while troubleshooting a 403 response.",
     content: [
       {
-        heading: "EC2, Ubuntu, SSH, and Nginx",
-        body: "Today, I worked hands-on with Amazon Web Services (AWS), exploring cloud infrastructure and website deployment using EC2 and S3. I created an Ubuntu EC2 instance, connected to it remotely through SSH using Windows PowerShell, and practiced hosting an HTML website using the Nginx web server.",
+        heading: "1. Launching an Ubuntu EC2 instance",
+        body: "I started in the AWS Management Console by opening EC2 and reviewing the instance dashboard. I launched an Ubuntu Server instance, selected an instance type, created or chose an SSH key pair, and configured its network settings. In the security group, I allowed SSH (port 22) from my own trusted address and HTTP (port 80) so visitors could reach the website.",
+        image: {
+          src: "/images/aws-ec2-dashboard.png",
+          alt: "Amazon EC2 dashboard showing instance and cloud resource sections",
+          caption: "The EC2 dashboard where I explored instance and networking resources.",
+          width: 800,
+          height: 485,
+        },
       },
       {
-        heading: "Static website hosting with Amazon S3",
-        body: "I also deployed a static website using Amazon S3 by creating a bucket, uploading website files, and configuring static website hosting and bucket policies.",
+        heading: "2. Connecting and preparing Ubuntu",
+        body: "After the instance was running, I connected from Windows PowerShell with SSH and updated Ubuntu's package list. The private key file must be kept secure and readable only by its owner; the public IP below is a placeholder for the instance address.",
+        code: `ssh -i "path-to-your-key.pem" ubuntu@YOUR_PUBLIC_IP
+
+sudo apt update`,
       },
       {
-        heading: "Troubleshooting and key takeaway",
-        body: "During the process, I encountered and troubleshot SSH key permission errors, EC2 connection timeouts, invalid S3 bucket policy resources, and 403 Forbidden access errors. This provided practical experience with cloud server creation, remote server access, web server configuration, static website hosting, and AWS permissions management.",
+        heading: "3. Installing Nginx and publishing a page",
+        body: "I installed Nginx, enabled it to start automatically, and checked that the service was active. I then replaced the default page in Nginx's web directory with a small HTML page and used curl on the server to confirm it was being served. Once the security group allowed HTTP, I could test the page using the instance's public IP address.",
+        code: `sudo apt install nginx -y
+sudo systemctl enable --now nginx
+sudo systemctl status nginx
+
+sudo nano /var/www/html/index.html
+curl http://localhost`,
+        image: {
+          src: "/images/ubuntu-nginx-status.png",
+          alt: "Ubuntu terminal showing the Nginx service active and running",
+          caption: "Verifying that the Nginx service is running on Ubuntu.",
+          width: 730,
+          height: 394,
+        },
       },
       {
-        heading: "Key technologies",
-        body: "AWS EC2, Amazon S3, IAM, Ubuntu Linux, SSH, Nginx, and HTML.",
+        heading: "4. Configuring an S3 static website",
+        body: "For the second approach, I created an S3 bucket in a selected AWS Region and uploaded the files for my Time Check project, built with HTML, CSS, and JavaScript. In the bucket's Properties, I enabled static website hosting, chose “Host a static website,” and set index.html as the index document. The website endpoint can then be used to test the hosted files.",
+        image: {
+          src: "/images/s3-static-website-hosting.png",
+          alt: "Amazon S3 static website hosting enabled with index.html set as the index document",
+          caption: "Enabling S3 static website hosting and setting index.html as the home page.",
+          width: 794,
+          height: 768,
+        },
+      },
+      {
+        heading: "5. Permissions and the 403 Forbidden response",
+        body: "My first test returned 403 Forbidden. A public website needs its site objects to be readable by visitors, but a bucket policy alone may not be enough: Block Public Access can override it, and account-level controls or IAM permissions can also prevent the configuration from being saved. For a deliberately public static site, the policy needs to allow s3:GetObject on the objects in that bucket. I learned to check the bucket name and policy resource, public-access settings, uploaded object paths, and index.html spelling together. Only make intended website files public—never put private data in a public website bucket.",
+        code: `{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::YOUR_BUCKET_NAME/*"
+    }
+  ]
+}`,
+      },
+      {
+        heading: "Challenges and what I learned",
+        body: "This practice helped me work through SSH key permission issues in Windows PowerShell, EC2 connection and security-group settings, Nginx service checks, and IAM restrictions when creating or changing an S3 bucket. EC2 gives me control of a virtual server and its web server; S3 can serve static files without managing a server, but requires careful hosting and access configuration. I will continue building my AWS and DevOps skills through hands-on projects.",
       },
     ],
   },
